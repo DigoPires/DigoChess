@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digo Chess</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header class="game-header">
+            <h1 class="game-title">♔ Digo Chess</h1>
+            <div class="header-controls">
+                <div class="timers">
+                    <div class="timer white-timer">
+                        <span class="timer-label">Brancas</span>
+                        <span class="timer-value" id="whiteTimer">10:00</span>
+                    </div>
+                    <div class="timer black-timer">
+                        <span class="timer-label">Pretas</span>
+                        <span class="timer-value" id="blackTimer">10:00</span>
+                    </div>
+                </div>
+                <div class="game-buttons">
+                    <button class="btn btn-primary btn-small" id="restartBtn">
+                        <span class="btn-icon">↻</span>
+                        Reiniciar
+                    </button>
+                    <button class="btn btn-primary btn-small" id="undoBtn">
+                        <span class="btn-icon">↶</span>
+                        Desfazer
+                    </button>
+                    <button class="btn btn-tertiary btn-small" id="flipBoardBtn">
+                        <span class="btn-icon">⇄</span>
+                        Virar
+                    </button>
+                    <!-- <button class="btn btn-tertiary btn-small" id="themeToggleBtn">
+                        <span class="btn-icon">◐</span>
+                        Tema
+                    </button> -->
+                </div>
+            </div>
+            <div class="turn-indicator">
+                <span class="turn-label">Vez das:</span>
+                <span class="turn-text" id="turnText">Brancas</span>
+                <div class="turn-icon" id="turnIcon"></div>
+            </div>
+        </header>
+
+        <main class="game-main">
+            <div class="board-container">
+                <div class="board" id="board"></div>
+                <div class="board-coordinates">
+                    <div class="coord-left">
+                        <span>8</span><span>7</span><span>6</span><span>5</span><span>4</span><span>3</span><span>2</span><span>1</span>
+                    </div>
+                    <div class="coord-bottom">
+                        <span>a</span><span>b</span><span>c</span><span>d</span><span>e</span><span>f</span><span>g</span><span>h</span>
+                    </div>
+                </div>
+            </div>
+
+            <aside class="game-sidebar">
+                <div class="captured-pieces-section">
+                    <div class="captured-pieces captured-black" id="capturedBlack">
+                        <span class="captured-label">Peças Pretas Capturadas:</span>
+                        <div class="captured-list" id="capturedBlackList"></div>
+                    </div>
+                    <div class="captured-pieces captured-white" id="capturedWhite">
+                        <span class="captured-label">Peças Brancas Capturadas:</span>
+                        <div class="captured-list" id="capturedWhiteList"></div>
+                    </div>
+                </div>
+
+                <div class="move-history">
+                    <h3 class="sidebar-title">Histórico de Jogadas</h3>
+                    <div class="move-list" id="moveHistory"></div>
+                </div>
+            </aside>
+        </main>
+    </div>
+
+    <!-- Modal de Promoção de Peão -->
+    <div class="modal" id="promotionModal">
+        <div class="modal-content">
+            <h2 class="modal-title">Promoção de Peão</h2>
+            <p class="modal-text">Escolha a peça para promoção:</p>
+            <div class="promotion-pieces" id="promotionPieces"></div>
+        </div>
+    </div>
+
+    <!-- Modal de Vitória -->
+    <div class="modal" id="victoryModal">
+        <div class="modal-content victory-content">
+            <h2 class="modal-title victory-title" id="victoryTitle">Vitória!</h2>
+            <div class="victory-icon" id="victoryIcon">👑</div>
+            <p class="modal-text victory-text" id="victoryText">As Brancas venceram por xeque-mate!</p>
+            <div class="modal-buttons">
+                <button class="btn btn-primary" id="playAgainBtn">Jogar Novamente</button>
+                <button class="btn btn-secondary" id="closeVictoryBtn">Fechar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Afogamento -->
+    <div class="modal" id="stalemateModal">
+        <div class="modal-content">
+            <h2 class="modal-title">Empate por Afogamento</h2>
+            <p class="modal-text">O jogo terminou em empate por afogamento.</p>
+            <div class="modal-buttons">
+                <button class="btn btn-primary" id="playAgainStalemateBtn">Jogar Novamente</button>
+                <button class="btn btn-secondary" id="closeStalemateBtn">Fechar</button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="game-footer">
+        <p>&copy; 2026 Digo Chess. Desenvolvido por Rodrigo Pires Figueiredo</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
